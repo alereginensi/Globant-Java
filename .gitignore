@@ -1,0 +1,62 @@
+# Build / compiles
+**/target/
+**/out/
+**/build/
+**/*.class
+**/bin/
+**/obj/
+
+# Maven (wrapper jar puede trackarse si hace falta)
+# !**/.mvn/wrapper/maven-wrapper.jar
+
+# IDEs
+.idea/
+*.iml
+*.iws
+*.ipr
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json
+.project
+.classpath
+.settings/
+.factorypath
+.apt_generated
+.sts4-cache
+.springBeans
+nbproject/private/
+/nbbuild/
+/nbdist/
+/.nb-gradle/
+
+# OS
+.DS_Store
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+
+# Logs y temporales
+*.log
+*.tmp
+*.swp
+*~
+
+# Bases de datos locales de desarrollo
+*.db
+*.trace.db
+
+# Sesiones SQL de editor (suelen ser locales)
+*.session.sql
+*session.sql
+
+# (Opcional) override local de Spring — si copias a application-local.properties
+**/application-local.properties
+**/application-local.yml
+
+# Python (carpeta python-0x16-api)
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.env
+.python-version
