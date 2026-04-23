@@ -31,6 +31,7 @@ Un solo repositorio agrupa el **trayecto** del curso: de Java básico a Spring B
 
 - **`.gitignore` en la raíz** ignora `target/`, `bin/`, `*.class`, `*.session.sql`, caché de IDEs, entornos Python, etc.
 - Tras clonar, en proyectos Maven: `mvn clean` si hace falta; no versionar `target/`.
+- Si antes tenías `maven-junit-mockito` o `sql-mysql` como **subrepo** (carpeta `.git` suelta), ahora el repo es **un solo monorepo** en la raíz (sin anidar `.git` dentro de carpetas del curso).
 
 ## Python suelto
 
