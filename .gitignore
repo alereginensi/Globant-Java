@@ -60,3 +60,6 @@ __pycache__/
 venv/
 .env
 .python-version
+
+# Contexto local para IDE/IA (no versionar)
+context.md
