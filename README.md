@@ -1,6 +1,6 @@
 # Curso Java, Spring Boot y SQL (Egg / Guía / prácticas)
 
-Monorepo con **proyectos y ejercicios** de un curso de **Java** (básico a avanzado), **Maven**, **JDBC**, **JPA/Hibernate**, **Spring Boot** (web + Thymeleaf + seguridad) y **MySQL**, más material auxiliar (PseInt, un módulo Python suelto).
+Monorepo con **proyectos y ejercicios** de un curso de **Java** (básico a avanzado), **Maven**, **JDBC**, **JPA/Hibernate**, **Spring Boot** (web, API, Thymeleaf, seguridad) y **MySQL**, más **front** (HTML/JS en `jquery`), **PseInt** y un módulo **Python** suelto.
 
 Cada **carpeta** es un **bloque** casi **independiente** (mismo repo para ver la evolución en un solo lugar).
 
@@ -23,6 +23,10 @@ Clonar, abrir en el IDE, y abrir la carpeta del **módulo** que te interese.
 | Carpeta | Contenido |
 |---------|-----------|
 | [java-basico-ejercicios](java-basico-ejercicios/) | Java **puro por temas** (bucles, strings, arreglos, POO, clases abstractas, mini Sistema, etc.). |
+| [JavaModulo1](JavaModulo1/) | **Módulo 1**: Java intro (perímetro, comparaciones, edad, operaciones básicas, etc.). |
+| [jquery](jquery/) | **HTML + JavaScript** (ejercicios numerados; abrir los `.html` en el navegador). |
+| [libreria](libreria/) | **JPA/Hibernate** con Maven en subcarpeta [`demo/`](libreria/demo/) (mismo estilo que el proyecto `demojpa` del curso). |
+| [libreriaapi](libreriaapi/) | **Spring Boot 3.4** (JPA, MySQL, **Security**, Lombok, `starter-web-services`): app tipo **biblioteca** en paquete `com.example.demo`, puerto **8093**. |
 | [pseint-guia-egg](pseint-guia-egg/) | Ejercicios en **PseInt** (pseudocódigo; no es Java). |
 | [sql-mysql](sql-mysql/) | **Scripts** `.sql` (DDL, DML, JOINs, integradora NBA, vivero, etc.). |
 | [maven-junit-mockito](maven-junit-mockito/) | Proyectos **Maven**: primer proyecto, **calificaciones** con JUnit, **Mockito** de pruebas. |
@@ -38,16 +42,20 @@ Rutas "útiles" para ejecutar: las que tienen un **`pom.xml`** (ve subcarpeta) o
 
 ## Cómo ejecutar (resumen)
 
-- **Spring Boot** (biblioteca o primer proyecto):
-  - Desde la carpeta del módulo: `mvn spring-boot:run`  
+- **Spring Boot** (biblioteca, **libreriaapi**, primer proyecto):
+  - Desde la carpeta del módulo (donde está el `pom.xml`): `mvn spring-boot:run`  
   - O en el IDE: aplicación `*Application.java`.
+- **libreria / JPA**: entrá a `libreria/demo/` y ahí `mvn` o el IDE sobre ese `pom.xml`.
 - **JPA (demojpa)**: compilar y ejecutar `com.egg.Application` (requiere **MySQL** y base preparada según `persistence.xml` / script SQL).
 - **JDBC (jdbc-vivero)**: configurar conexión en el código o variables que uses; compilar y ejecutar `Main.java` (proyecto VS Code / clásico con `lib/`).
 - **Ejercicios Java** sin Maven: abrir y ejecutar clases con `main` o configurar a mano en el IDE.
 
-### Spring `biblioteca` — base de datos
+### Spring — base de datos
 
-En `application.properties` la app usa **MySQL** (host local, esquema `biblioteca`). Crea la base y **ajusta** usuario, contraseña y puerto a tu entorno, o deja H2 en perfil de memoria si lo añadís en un perfil (por ahora el proyecto apunta a MySQL de curso). **No** subas a un repo **público** credenciales reales de producción: usa `application-local.properties` (ignorado en `.gitignore` si lo usás) o variables de entorno.
+- **biblioteca** (`spring-biblioteca-egg/biblioteca/`): esquema `biblioteca`; variables opcionales `DB_USER` / `DB_PASSWORD` (ver `application.properties`).
+- **libreriaapi**: esquema `libreriaapibbdd`, puerto **8093**; revisá usuario/contraseña en `application.properties` y creá la base en MySQL.
+
+**No** subas credenciales reales de producción: usá `application-local.properties` (ignorado en `.gitignore` si lo configurás) o variables de entorno.
 
 ---
 
@@ -59,4 +67,4 @@ Código de **aprendizaje y prácticas** de curso. Si lo reutilizás, citá el or
 
 ## Más detalle interno (convenciones, módulos)
 
-Ver [context.md](context.md) (orientado a que **vos** o otra **IA** retomen el contexto en este repo).
+Si tenés el archivo **`context.md` en local** (no se versiona: está en `.gitignore`), ahí va el mapa fino para vos o para IA. En GitHub solo aplica este **README**.
